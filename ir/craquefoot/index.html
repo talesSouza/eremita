@@ -72,6 +72,13 @@
   // Página de passagem do anúncio: Android vai para o Google Play, o resto para a App Store, na hora.
   // O botão do sistema da pessoa fica em cima. Com #ver no endereço, fica parada (para conferir o visual).
   var android = /android/i.test(navigator.userAgent);
+  // ?c=<campanha> separa um conjunto de anúncio nos relatórios (ct= da Apple, utm_campaign do Play).
+  var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  if (c) {
+    var ios = document.getElementById('ios'), play = document.getElementById('android');
+    ios.href = ios.href.replace('ct=craquefoot-reel', 'ct=' + c);
+    play.href = play.href.replace('utm_campaign%3Dcraquefoot-reel', 'utm_campaign%3D' + c);
+  }
   var loja = document.getElementById(android ? 'android' : 'ios');
   loja.parentNode.insertBefore(loja, loja.parentNode.querySelector('.baixar'));
   if (location.hash !== '#ver') location.replace(loja.href);
