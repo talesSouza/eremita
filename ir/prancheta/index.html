@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prancheta</title>
-<meta name="description" content="Você é o técnico. Grátis no iPhone.">
+<meta name="description" content="Você é o técnico. Grátis no iPhone e no Android.">
 <meta property="og:title" content="Prancheta">
-<meta property="og:description" content="Você é o técnico. Grátis no iPhone.">
+<meta property="og:description" content="Você é o técnico. Grátis no iPhone e no Android.">
 <meta property="og:image" content="https://talessouza.github.io/eremita/img/banner-prancheta.jpg">
 <meta property="og:url" content="https://talessouza.github.io/eremita/ir/prancheta/">
 <meta property="og:type" content="website">
@@ -51,13 +51,17 @@
         <img class="icone" src="../../img/prancheta.jpg" alt="">
         <div>
           <p class="nome">Prancheta</p>
-          <p class="nota">★ <b>4,7</b> <span>· grátis no iPhone</span></p>
+          <p class="nota">★ <b>4,7</b> <span>· grátis no iPhone e no Android</span></p>
         </div>
       </div>
-      <p class="sobre">Você é o técnico: escala o time, mexe no intervalo, contrata e segura a pressão da diretoria. Série A e Série B, sem internet.</p>
+      <p class="sobre">Você é o técnico: escala o time, mexe no intervalo, contrata e levanta taça. Série A e Série B, sem internet.</p>
       <a class="baixar" id="ios" href="https://apps.apple.com/app/apple-store/id6833503571?pt=126727673&ct=prancheta-reel&mt=8">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
         Baixar grátis na App Store
+      </a>
+      <a class="baixar" id="android" href="https://play.google.com/store/apps/details?id=com.tales.prancheta&referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dprancheta-reel">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.2 9L5.3 1.2l11.9 6.8-2.4 2.8zm0 2.4l2.4 2.8-11.9 6.8 9.5-9.6zm3.6-4.4 2.7 1.6c.8.5.8 1.7 0 2.2l-2.7 1.6-2.7-2.7 2.7-2.7z"/></svg>
+        Baixar grátis no Google Play
       </a>
       <p class="abrindo" id="abrindo">Abrindo a loja…</p>
     </div>
@@ -65,14 +69,18 @@
   <footer><a href="../../">Mais jogos da Eremita</a></footer>
 </main>
 <script>
-  // Página de passagem do anúncio: vai para a App Store na hora (o Prancheta ainda não está público no Android). Com #ver no endereço, fica parada (para conferir o visual).
+  // Página de passagem do anúncio: Android vai para o Google Play, o resto para a App Store, na hora.
+  // O botão do sistema da pessoa fica em cima. Com #ver no endereço, fica parada (para conferir o visual).
+  var android = /android/i.test(navigator.userAgent);
   // ?c=<campanha> separa um conjunto de anúncio nos relatórios (ct= da Apple, utm_campaign do Play).
   var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
   if (c) {
-    var ios = document.getElementById('ios');
+    var ios = document.getElementById('ios'), play = document.getElementById('android');
     ios.href = ios.href.replace('ct=prancheta-reel', 'ct=' + c);
+    play.href = play.href.replace('utm_campaign%3Dprancheta-reel', 'utm_campaign%3D' + c);
   }
-  var loja = document.getElementById('ios');
+  var loja = document.getElementById(android ? 'android' : 'ios');
+  loja.parentNode.insertBefore(loja, loja.parentNode.querySelector('.baixar'));
   if (location.hash !== '#ver') location.replace(loja.href);
   else document.getElementById('abrindo').hidden = true;
 </script>
