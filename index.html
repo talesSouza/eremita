@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eremita Jogos</title>
-<meta name="description" content="Jogos feitos por um dev solo, pra jogar com os amigos num celular só ou sozinho. Grátis na App Store.">
+<meta name="description" content="Jogos feitos por um dev solo, pra jogar com os amigos num celular só ou sozinho. Grátis no iPhone e no Android.">
 <meta property="og:title" content="Eremita Jogos">
 <meta property="og:description" content="Jogos feitos por um dev solo, pra jogar com os amigos num celular só ou sozinho.">
 <script>
@@ -337,6 +337,9 @@
     text-decoration: none; border-radius: 14px; padding: 11px 16px; font-weight: 800; font-size: 16px;
   }
 
+  /* No computador, o Google Play vem embaixo da App Store, contornado. */
+  .baixar.play-extra { margin-top: 8px; background: transparent; border: 2px solid var(--borda); color: var(--creme); }
+
   .so-iphone {
     text-align: center; color: var(--apagado); font-weight: 700; font-size: 15px;
     border: 1px dashed var(--borda); border-radius: 14px; padding: 13px 16px;
@@ -430,7 +433,7 @@
 
   <div class="palco">
     <div class="poca-caixa" aria-hidden="true"><div class="poca"></div></div>
-    <section class="jogo" data-id="6468999579">
+    <section class="jogo" data-id="6468999579" data-play="https://play.google.com/store/apps/details?id=com.tales.supersenha">
       <div class="banner">
         <img src="img/banner-supersenha.jpg" width="960" height="640" alt="Card de palavras do Super Senha com 3 acertos">
       </div>
@@ -465,7 +468,7 @@
       </div>
     </section>
 
-    <section class="jogo" data-id="6799121116">
+    <section class="jogo" data-id="6799121116" data-play="https://play.google.com/store/apps/details?id=com.tales.perfilsecreto">
       <div class="banner">
         <img src="img/banner-perfilsecreto.jpg" width="960" height="640" alt="Letreiro PERFIL aceso em vermelho sobre as fichas de dica">
       </div>
@@ -499,7 +502,7 @@
       </div>
     </section>
 
-    <section class="jogo" data-id="6824300117">
+    <section class="jogo" data-id="6824300117" data-play="https://play.google.com/store/apps/details?id=com.tales.palavraproibida">
       <div class="banner">
         <img src="img/banner-censurado.jpg" width="960" height="640" alt="Explique sem dizer as proibidas: o decreto Pão de queijo com as palavras censuradas embaixo da luminária">
         <span class="novo">NOVO</span>
@@ -509,7 +512,7 @@
           <img class="icone" src="img/censurado.jpg" alt="">
           <div>
             <p class="nome">Censurado!</p>
-            <p class="nota"><span>Novo na App Store</span></p>
+            <p class="nota"><span>Novo no iPhone e no Android</span></p>
           </div>
         </div>
         <p class="sobre">Faça seu grupo adivinhar a palavra sem dizer nenhuma das cinco proibidas, antes que o tempo acabe. Escorregou? Alguém grita Censurado!</p>
@@ -535,7 +538,7 @@
       </div>
     </section>
 
-    <section class="jogo" data-id="6819165991">
+    <section class="jogo" data-id="6819165991" data-play="https://play.google.com/store/apps/details?id=com.tales.sintoniatotal">
       <div class="banner">
         <img src="img/banner-sintoniatotal.jpg" width="960" height="640" alt="Uma comida nota ?, com a régua de 0 a 10 e o 7 escolhido">
         <span class="novo">NOVO</span>
@@ -545,7 +548,7 @@
           <img class="icone" src="img/sintoniatotal.jpg" alt="">
           <div>
             <p class="nome">Sintonia Total</p>
-            <p class="nota"><span>Novo na App Store</span></p>
+            <p class="nota"><span>Novo no iPhone e no Android</span></p>
           </div>
         </div>
         <p class="sobre">Uma frase, uma resposta e uma nota de 0 a 10 que só quem respondeu sabe. A mesa chuta a nota, e quem chega mais perto pontua.</p>
@@ -626,7 +629,7 @@
       </div>
     </section>
 
-    <section class="jogo" data-id="6833503571">
+    <section class="jogo" data-id="6833503571" data-play="https://play.google.com/store/apps/details?id=com.tales.prancheta">
       <div class="banner">
         <img src="img/banner-prancheta.jpg" width="960" height="640" alt="Diretoria, torcida e vestiário com nota, e o ultimato: 4 pontos nos próximos 3 jogos, ou a demissão">
         <span class="novo">NOVO</span>
@@ -636,7 +639,7 @@
           <img class="icone" src="img/prancheta.jpg" alt="">
           <div>
             <p class="nome">Prancheta</p>
-            <p class="nota"><span>Novo na App Store</span></p>
+            <p class="nota"><span>Novo no iPhone e no Android</span></p>
           </div>
         </div>
         <p class="sobre">O time é seu, a pressão também. Você escala, negocia e responde na coletiva, e ganhar segura o cargo por mais uma semana.</p>
@@ -719,14 +722,20 @@
     });
   }
 
-  // No Android, o botão da App Store não serve: quem tem data-play vai para o Google Play e os outros avisam.
-  if (/android/i.test(navigator.userAgent)) {
-    var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.2 9L5.3 1.2l11.9 6.8-2.4 2.8zm0 2.4l2.4 2.8-11.9 6.8 9.5-9.6zm3.6-4.4 2.7 1.6c.8.5.8 1.7 0 2.2l-2.7 1.6-2.7-2.7 2.7-2.7z"/></svg>';
-    document.querySelectorAll('.jogo').forEach(function (card) {
-      var botao = card.querySelector('.baixar');
-      if (!botao) return;
+  // O Google Play de cada jogo (data-play). Com ?de=, a origem vai no referrer (utm do Play), como o ct da Apple.
+  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.2 9L5.3 1.2l11.9 6.8-2.4 2.8zm0 2.4l2.4 2.8-11.9 6.8 9.5-9.6zm3.6-4.4 2.7 1.6c.8.5.8 1.7 0 2.2l-2.7 1.6-2.7-2.7 2.7-2.7z"/></svg>';
+  var playHref = function (card) {
+    return card.dataset.play + (origem ? '&referrer=' + encodeURIComponent('utm_source=eremita&utm_medium=site&utm_campaign=' + origem) : '');
+  };
+  var android = /android/i.test(navigator.userAgent);
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.querySelectorAll('.jogo').forEach(function (card) {
+    var botao = card.querySelector('.baixar');
+    if (!botao) return;
+    if (android) {
+      // No Android, o botão da App Store não serve: quem tem data-play vai para o Google Play e os outros avisam.
       if (card.dataset.play) {
-        botao.href = card.dataset.play;
+        botao.href = playHref(card);
         botao.innerHTML = PLAY + ' Baixar grátis no Google Play';
       } else {
         var aviso = document.createElement('p');
@@ -734,8 +743,16 @@
         aviso.textContent = 'Só no iPhone, por enquanto';
         botao.replaceWith(aviso);
       }
-    });
-  }
+    } else if (!ios && card.dataset.play) {
+      // No computador, as duas lojas.
+      var play = document.createElement('a');
+      play.className = 'baixar play-extra';
+      play.href = playHref(card);
+      play.innerHTML = PLAY + ' Baixar grátis no Google Play';
+      if (origem) play.addEventListener('click', function () { contar(card.dataset.id + '-play'); });
+      botao.after(play);
+    }
+  });
 
   // Nota e avaliações ao vivo da App Store (o HTML já traz os números de 20/10/2026, caso falhe).
   window.notas = function (res) {
