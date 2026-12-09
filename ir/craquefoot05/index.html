@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Craquefoot 05</title>
+<meta name="description" content="Volte a 2005 e vire craque. Grátis no Android.">
+<meta property="og:title" content="Craquefoot 05">
+<meta property="og:description" content="Volte a 2005 e vire craque. Grátis no Android.">
+<meta property="og:image" content="https://talessouza.github.io/eremita/craquefoot05/icon.png">
+<meta property="og:url" content="https://talessouza.github.io/eremita/ir/craquefoot05/">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1412">
+<link rel="icon" href="../../craquefoot05/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0F1412; --panel: #1D2320; --borda: rgba(255,255,255,.10); --texto: #F3F1E8; --apagado: #A9AFA6; --laranja: #FF8A1F; --sobre-laranja: #1A0D02; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--texto); font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 0 auto; padding: 28px 16px 40px; }
+  .jogo { background: var(--panel); border: 1px solid var(--borda); border-radius: 22px; padding: 20px 16px 16px; }
+  .topo { display: flex; gap: 14px; align-items: center; }
+  .icone { width: 72px; height: 72px; border-radius: 17px; flex: none; display: block; }
+  .nome { font-weight: 800; font-size: 26px; line-height: 1.1; }
+  .nota { color: var(--apagado); font-weight: 600; font-size: 17px; margin-top: 3px; }
+  .sobre { font-weight: 600; font-size: 19px; line-height: 1.35; margin: 14px 0 16px; opacity: .9; }
+  .baixar { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--laranja); color: var(--sobre-laranja); text-decoration: none; border-radius: 14px; padding: 13px 16px; font-weight: 800; font-size: 20px; }
+  .baixar svg { width: 20px; height: 20px; flex: none; }
+  .abrindo { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--apagado); font-weight: 700; font-size: 17px; margin-top: 14px; }
+  .abrindo::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--borda); border-top-color: var(--laranja); animation: gira .8s linear infinite; }
+  .abrindo[hidden] { display: none; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .abrindo::before { animation: none; } }
+  footer { text-align: center; margin-top: 22px; }
+  footer a { color: var(--apagado); font-weight: 700; font-size: 17px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="jogo">
+    <div class="topo">
+      <img class="icone" src="../../craquefoot05/icon.png" alt="">
+      <div>
+        <p class="nome">Craquefoot 05</p>
+        <p class="nota">Grátis no Android</p>
+      </div>
+    </div>
+    <p class="sobre">Volte a 2005 e vire craque: crie um garoto na base ou assuma um jogador daquele ano. Sem internet.</p>
+    <a class="baixar" id="android" href="https://play.google.com/store/apps/details?id=com.tales.craquefoot2005&referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dcraquefoot05-reel">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11.2 9L5.3 1.2l11.9 6.8-2.4 2.8zm0 2.4l2.4 2.8-11.9 6.8 9.5-9.6zm3.6-4.4 2.7 1.6c.8.5.8 1.7 0 2.2l-2.7 1.6-2.7-2.7 2.7-2.7z"/></svg>
+      Baixar grátis no Google Play
+    </a>
+    <p class="abrindo" id="abrindo">Abrindo a loja…</p>
+  </section>
+  <footer><a href="../../">Mais jogos da Eremita</a></footer>
+</main>
+<script>
+  // Página de passagem do anúncio: vai para o Google Play na hora (o 05 ainda não está na App Store).
+  // Com #ver no endereço, fica parada (para conferir o visual).
+  // ?c=<campanha> separa um conjunto de anúncio nos relatórios (utm_campaign do Play).
+  var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  var play = document.getElementById('android');
+  if (c) play.href = play.href.replace('utm_campaign%3Dcraquefoot05-reel', 'utm_campaign%3D' + c);
+  if (location.hash !== '#ver') location.replace(play.href);
+  else document.getElementById('abrindo').hidden = true;
+</script>
+</body>
+</html>
